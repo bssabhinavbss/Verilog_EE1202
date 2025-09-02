@@ -492,20 +492,18 @@
             document.getElementById('verilogCode').textContent = verilogModule;
             document.getElementById('testbenchCode').textContent = verilogTestbench;
         }
+function convertToLatex(expression) {
+    if (expression === '0') return '0';
+    if (expression === '1') return '1';
 
-        function convertToLatex(expression) {
-            if (expression === '0') return '0';
-            if (expression === '1') return '1';
-            
-            return expression
-                .replace(/~/g, "\\overline{")
-                .replace(/([A-E])/g, "$1}")
-                .replace(/}/g, "} ")
-                .replace(/ & /g, " \\cdot ")
-                .replace(/ \| /g, " + ")
-                .replace(/\s+/g, " ")
-                .trim();
-        }
+    return expression
+        // Replace ~A → \overline{A}
+        .replace(/~([A-E])/g, "\\overline{$1}")
+        // Replace AND and OR
+        .replace(/ & /g, " \\cdot ")
+        .replace(/ \| /g, " + ")
+        .trim();
+}
 
         function generateVerilog(vars, expression) {
             const inputs = vars.map(v => `input ${v}`).join(",\n    ");
